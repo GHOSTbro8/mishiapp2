@@ -79,6 +79,8 @@ if(ch.objectives.length){ch.objectives.forEach((obj,i)=>{let row=document.create
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101510">
+  <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/png">
 <title>365 DAYS — Mishi</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100c;--panel:#151d17;--panel2:#1d2920;--line:#304033;--green:#a8ef79;--glow:#2a402a;--muted:#a0afa1;--white:#f2f6f0;--gold:#f5d477;--pink:#ffabb9}
@@ -170,4 +172,13 @@ $('themes').onclick=e=>{let id=e.target.closest('[data-theme]')?.dataset.theme;i
 $('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='mi-365-days-mishi.json';a.click();URL.revokeObjectURL(u);notify('Registro exportado.')};
 $('reset').onclick=()=>{if(confirm('¿Reiniciar el año y borrar desafíos, registros y objetos? Exportá antes si querés conservarlos.')){data={catName:'Mishi',challenges:[{id:uid(),name:'Mi primer desafío',objectives:[],start:null,days:{}}],active:null,owned:[],spent:0,theme:'green',decorations:[]};data.active=data.challenges[0].id;selectedDate=today();persist();applyTheme();render();notify('¡Nuevo comienzo!')}};
 applyTheme();render();persist();
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(console.error);
+  });
+}
+</script>
+</body>
+</html>
